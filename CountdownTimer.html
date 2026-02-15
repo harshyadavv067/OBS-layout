@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alumni+Sans+Inline+One&family=Anton&family=Bangers&family=Barlow+Condensed:wght@900&family=Bevan&family=Black+Ops+One&family=Bowlby+One+SC&family=Bungee&family=Caveat:wght@700&family=Cinzel:wght@900&family=Comfortaa:wght@700&family=Cookie&family=Creepster&family=Diplomata+SC&family=Faster+One&family=Fredoka+One&family=Frijole&family=Gloria+Hallelujah&family=Great+Vibes&family=Henny+Penny&family=Iceberg&family=Indie+Flower&family=JetBrains+Mono:wght@700&family=Joti+One&family=Kalam:wght@700&family=Kaushan+Script&family=Kumar+One&family=Lobster&family=Luckiest+Guy&family=Megrim&family=Metal+Mania&family=Michroma&family=Modak&family=Monoton&family=Mountains+of+Christmas&family=Nabla&family=Nosifer&family=Orbitron:wght@700&family=Pacifico&family=Passions+Conflict&family=Permanent+Marker&family=Piedra&family=Press+Start+2P&family=Righteous&family=Roboto+Mono:wght@700&family=Rubik+Glitch&family=Sacramento&family=Shojumaru&family=Silkscreen&family=Special+Elite&family=Spicy+Rice&family=UnifrakturMaguntia&family=Vampiro+One&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Orbitron', sans-serif; background-color: transparent; overflow: hidden; color: #E5E1EB; }
+        .timer-container { border: 2px solid rgba(245, 245, 245, 0.15); min-width: 350px; min-height: 200px; position: relative; }
+
+        /* --- THEMES (Stay Permanent) --- */
+        .s1 { font-family: 'Orbitron'; color: #00f3ff; text-shadow: 0 0 10px #00f3ff; }
+        .s2 { font-family: 'Press Start 2P'; color: #ff0055; text-shadow: 4px 4px #000; }
+        .s3 { font-family: 'Nabla'; font-size: 5rem !important; }
+        .s4 { font-family: 'Nosifer'; color: #ff0000; text-shadow: 0 0 10px #000; }
+        .s5 { font-family: 'JetBrains Mono'; color: #00ff41; text-shadow: 0 0 5px #00ff41; }
+        .s6 { font-family: 'Bungee'; color: #ffffff; -webkit-text-stroke: 2px #ff00ff; }
+        .s7 { font-family: 'Rubik Glitch'; color: #fff; text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+        .s8 { font-family: 'UnifrakturMaguntia'; color: #ffd700; font-size: 5rem !important; }
+        .s9 { font-family: 'Silkscreen'; color: #ffffff; letter-spacing: 15px; }
+        .s10 { font-family: 'Faster One'; color: #fbbf24; }
+        .s11 { font-family: 'Cinzel'; color: #e2e8f0; text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+        .s12 { font-family: 'Metal Mania'; color: #94a3b8; text-shadow: 2px 2px #000; }
+        .s13 { font-family: 'Roboto Mono'; color: #ffffff; background: #ff0055; padding: 5px 15px; }
+        .s14 { font-family: 'Righteous'; background: linear-gradient(45deg, #00dbde, #fc00ff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .s15 { font-family: 'Megrim'; color: #fff; text-shadow: 0 0 15px #fff; }
+        .s16 { font-family: 'Michroma'; color: #000; text-shadow: 0 0 5px #fff, 0 0 10px #fff; }
+        .s17 { font-family: 'Special Elite'; color: #d1d5db; transform: rotate(-1deg); }
+        .s18 { font-family: 'Vampiro One'; color: #f43f5e; }
+        .s19 { font-family: 'Fredoka One'; color: #38bdf8; -webkit-text-stroke: 1.5px #fff; }
+        .s20 { font-family: 'Anton'; color: transparent; -webkit-text-stroke: 1px #444; }
+
+        .hide-ui { visibility: hidden !important; pointer-events: none !important; }
+        .side-btn { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px 5px; font-size: 8px; border-radius: 4px; text-align: center; cursor: pointer; text-transform: uppercase; }
+        .side-btn:hover { background: #E5E1EB; color: #000; border-color: #fff; }
+        .custom-select-trigger { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 12px; border-radius: 12px; cursor: pointer; font-size: 10px; text-transform: uppercase; text-align: center; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .custom-options { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #111; border: 1px solid #444; max-height: 220px; overflow-y: auto; z-index: 100; border-radius: 12px; margin-top: 8px; }
+        .custom-options div { padding: 10px; border-bottom: 1px solid #222; cursor: pointer; font-size: 14px; color: white; }
+        .custom-options div:hover { background: #333; }
+        .color-dot { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid rgba(255,255,255,0.2); }
+        .spectrum-container { position: relative; width: 100%; height: 16px; margin: 10px 0; }
+        .spectrum-picker { width: 100%; height: 100%; background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%); border-radius: 8px; cursor: crosshair; border: 1px solid rgba(255,255,255,0.3); }
+        .spectrum-handle { position: absolute; top: -2px; left: 0; width: 4px; height: 20px; background: white; border: 1px solid black; border-radius: 2px; pointer-events: none; transform: translateX(-50%); }
+        .switch { position: relative; display: inline-block; width: 40px; height: 18px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; border-radius: 20px; }
+        .slider:before { position: absolute; content: ""; height: 12px; width: 12px; left: 3px; bottom: 3px; background-color: #fff; border-radius: 50%; }
+        input:checked + .slider { background-color: #4ade80; }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .action-btn { height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 24px; cursor: pointer; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div id="layoutContainer" class="flex items-center gap-6">
+        <div id="leftButtons" class="flex flex-col gap-1 w-24">
+            <button class="side-btn" onclick="applyStyle('s1')">Cyber</button>
+            <button class="side-btn" onclick="applyStyle('s2')">Retro</button>
+            <button class="side-btn" onclick="applyStyle('s3')">Liquid</button>
+            <button class="side-btn" onclick="applyStyle('s4')">Horror</button>
+            <button class="side-btn" onclick="applyStyle('s5')">Matrix</button>
+            <button class="side-btn" onclick="applyStyle('s6')">Neon</button>
+            <button class="side-btn" onclick="applyStyle('s7')">Glitch</button>
+            <button class="side-btn" onclick="applyStyle('s8')">Royal</button>
+            <button class="side-btn" onclick="applyStyle('s9')">Tech</button>
+            <button class="side-btn" onclick="applyStyle('s10')">Speed</button>
+        </div>
+
+        <div id="mainWrapper" class="flex flex-col gap-4 w-full max-sm:w-full max-w-sm">
+            <div id="toggleHeader" class="flex justify-between items-center px-2">
+                <span class="text-[8px] tracking-[3px] uppercase opacity-40">Stream View</span>
+                <label class="switch"><input type="checkbox" id="uiToggle" onchange="toggleUI()"><span class="slider"></span></label>
+            </div>
+            <div id="setupArea" class="flex justify-between items-center px-2">
+                <span class="text-[8px] tracking-[3px] uppercase opacity-40">Loop Mode</span>
+                <label class="switch"><input type="checkbox" id="loopToggle" onchange="saveSettings()"><span class="slider"></span></label>
+            </div>
+            <div id="timerBox" class="timer-container p-10 flex justify-center items-center overflow-hidden">
+                <div id="display" class="s1 text-7xl font-bold">00:00</div>
+            </div>
+            <div id="inputArea" class="space-y-3">
+                <div id="fontWrapper" class="relative">
+                    <div class="custom-select-trigger" onclick="toggleDropdown()"><i class='bx bx-font-family'></i> Select Font</div>
+                    <div id="fontOptions" class="custom-options"></div>
+                </div>
+                <div id="colorPanel" class="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-[8px] uppercase tracking-widest opacity-60">Color Palette</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[8px] opacity-40">Glow</span>
+                            <label class="switch small"><input type="checkbox" id="glowToggle" onchange="updateCustomStyles(); saveSettings();" checked><span class="slider"></span></label>
+                        </div>
+                    </div>
+                    <div class="color-grid flex gap-3 mb-3">
+                        <div class="color-dot bg-white" onclick="setHex('#ffffff')"></div>
+                        <div class="color-dot bg-black" onclick="setHex('#000000')"></div>
+                    </div>
+                    <div class="spectrum-container"><div class="spectrum-picker" id="spectrum"></div><div class="spectrum-handle" id="handle" style="left: 50%;"></div></div>
+                    <div class="flex items-center gap-2">
+                         <div id="colorPreview" class="w-6 h-6 rounded border border-white/20" style="background: #00f3ff;"></div>
+                         <input type="text" id="manualHex" maxlength="7" placeholder="#HEX" class="bg-black/40 border border-white/10 text-[10px] flex-grow h-7 px-2 rounded outline-none font-mono" oninput="validateHex(this.value)">
+                    </div>
+                </div>
+                <div id="controlPanel" class="flex gap-2">
+                    <input type="number" id="timeInput" placeholder="SEC" class="flex-grow bg-white/5 border border-white/10 p-3 text-center rounded-xl outline-none text-sm font-bold" onchange="saveSettings()">
+                    <button onclick="initiateTimer()" class="action-btn w-16 bg-white text-black hover:bg-green-400"><i class="bx bx-play-circle"></i></button>
+                    <button id="pauseBtn" onclick="togglePause()" class="action-btn w-16 bg-yellow-500 text-black hover:bg-yellow-400"><i id="pauseIcon" class='bx bx-pause'></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="rightButtons" class="flex flex-col gap-1 w-24">
+            <button class="side-btn" onclick="applyStyle('s11')">Marble</button>
+            <button class="side-btn" onclick="applyStyle('s12')">Metal</button>
+            <button class="side-btn" onclick="applyStyle('s13')">Alert</button>
+            <button class="side-btn" onclick="applyStyle('s14')">Vapor</button>
+            <button class="side-btn" onclick="applyStyle('s15')">Space</button>
+            <button class="side-btn" onclick="applyStyle('s16')">Invert</button>
+            <button class="side-btn" onclick="applyStyle('s17')">Stamp</button>
+            <button class="side-btn" onclick="applyStyle('s18')">Diner</button>
+            <button class="side-btn" onclick="applyStyle('s19')">Candy</button>
+            <button class="side-btn" onclick="applyStyle('s20')">Ghost</button>
+        </div>
+    </div>
+
+    <script>
+        // Top 10 Most Popular + 40 Diverse Styles = 50 Total
+        const fonts = [
+            /* Top 10 Popular */
+            'Orbitron', 'JetBrains Mono', 'Roboto Mono', 'Bungee', 'Lobster', 'Permanent Marker', 'Fredoka One', 'Righteous', 'Anton', 'Pacifico',
+            /* 40 Others */
+            'Abril Fatface', 'Alumni Sans Inline One', 'Bangers', 'Barlow Condensed', 'Bevan', 'Black Ops One', 'Bowlby One SC', 'Caveat', 'Cinzel', 'Comfortaa', 
+            'Cookie', 'Creepster', 'Diplomata SC', 'Faster One', 'Frijole', 'Gloria Hallelujah', 'Great Vibes', 'Henny Penny', 'Iceberg', 'Indie Flower', 
+            'Joti One', 'Kalam', 'Kaushan Script', 'Kumar One', 'Luckiest Guy', 'Megrim', 'Metal Mania', 'Modak', 'Monoton', 'Mountains of Christmas', 
+            'Nabla', 'Nosifer', 'Passions Conflict', 'Piedra', 'Press Start 2P', 'Rubik Glitch', 'Sacramento', 'Shojumaru', 'Silkscreen', 'Special Elite', 
+            'Spicy Rice', 'UnifrakturMaguntia', 'Vampiro One'
+        ];
+
+        let countdown, startTime, isPaused = false, selectedHex = null, activeFont = 'Orbitron', activeStyle = 's1';
+
+        // Initialize UI
+        const fontContainer = document.getElementById('fontOptions');
+        fonts.forEach(f => {
+            const div = document.createElement('div');
+            div.style.fontFamily = `'${f}'`; div.innerText = f;
+            div.onmouseover = () => { document.getElementById('display').style.fontFamily = `'${f}'`; };
+            div.onmouseout = () => { document.getElementById('display').style.fontFamily = `'${activeFont}'`; };
+            div.onclick = (e) => { e.stopPropagation(); setFF(f); };
+            fontContainer.appendChild(div);
+        });
+
+        const spectrum = document.getElementById('spectrum');
+        const handle = document.getElementById('handle');
+        spectrum.addEventListener('mousedown', pickColor);
+        spectrum.addEventListener('mousemove', (e) => { if(e.buttons === 1) pickColor(e); });
+
+        function pickColor(e) {
+            const rect = spectrum.getBoundingClientRect();
+            const percent = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+            handle.style.left = (percent * 100) + '%';
+            setHex(hslToHex(percent * 360, 100, 50));
+        }
+
+        function hslToHex(h, s, l) {
+            l /= 100; const a = s * Math.min(l, 1 - l) / 100;
+            const f = n => { const k = (n + h / 30) % 12; const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1); return Math.round(255 * color).toString(16).padStart(2, '0'); };
+            return `#${f(0)}${f(8)}${f(4)}`;
+        }
+
+        function setHex(color) {
+            selectedHex = color;
+            document.getElementById('manualHex').value = color.toUpperCase();
+            document.getElementById('colorPreview').style.background = color;
+            updateCustomStyles(); saveSettings();
+        }
+
+        function setFF(font) {
+            activeFont = font;
+            document.getElementById('display').style.fontFamily = `'${font}'`;
+            document.querySelector('.custom-select-trigger').innerHTML = `<i class='bx bx-font-family'></i> ${font}`;
+            document.getElementById('fontOptions').style.display = 'none';
+            saveSettings();
+        }
+
+        function applyStyle(styleClass) {
+            activeStyle = styleClass; selectedHex = null;
+            document.getElementById('manualHex').value = "";
+            document.getElementById('display').className = 'text-7xl font-bold ' + styleClass;
+            document.getElementById('display').style = ""; 
+            document.getElementById('display').style.fontFamily = `'${activeFont}'`;
+            updateCustomStyles(); saveSettings();
+        }
+
+        function updateCustomStyles() {
+            const display = document.getElementById('display');
+            const glowOn = document.getElementById('glowToggle').checked;
+            if (selectedHex) {
+                display.style.color = selectedHex;
+                display.style.textShadow = glowOn ? `0 0 10px ${selectedHex}, 0 0 20px ${selectedHex}` : 'none';
+            } else {
+                display.style.color = ""; 
+                display.style.textShadow = glowOn ? "" : "none";
+            }
+        }
+
+        function saveSettings() {
+            const settings = {
+                activeFont, activeStyle, selectedHex,
+                time: document.getElementById('timeInput').value,
+                glow: document.getElementById('glowToggle').checked,
+                loop: document.getElementById('loopToggle').checked
+            };
+            localStorage.setItem('timerSettings', JSON.stringify(settings));
+        }
+
+        function loadSettings() {
+            const saved = JSON.parse(localStorage.getItem('timerSettings'));
+            if (!saved) return;
+            activeFont = saved.activeFont; activeStyle = saved.activeStyle;
+            selectedHex = saved.selectedHex;
+            document.getElementById('timeInput').value = saved.time;
+            document.getElementById('glowToggle').checked = saved.glow;
+            document.getElementById('loopToggle').checked = saved.loop;
+            
+            document.getElementById('display').className = 'text-7xl font-bold ' + activeStyle;
+            document.getElementById('display').style.fontFamily = `'${activeFont}'`;
+            if (selectedHex) {
+                document.getElementById('manualHex').value = selectedHex.toUpperCase();
+                document.getElementById('colorPreview').style.background = selectedHex;
+            }
+            updateCustomStyles();
+            document.querySelector('.custom-select-trigger').innerHTML = `<i class='bx bx-font-family'></i> ${activeFont}`;
+        }
+
+        function toggleUI() {
+            const isChecked = document.getElementById('uiToggle').checked;
+            ['leftButtons', 'rightButtons', 'setupArea', 'fontWrapper', 'colorPanel', 'controlPanel'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) isChecked ? el.classList.add('hide-ui') : el.classList.remove('hide-ui');
+            });
+        }
+
+        function initiateTimer() {
+            const val = parseInt(document.getElementById('timeInput').value);
+            if (isNaN(val) || val <= 0) return;
+            startTime = val; clearInterval(countdown); isPaused = false;
+            document.getElementById('pauseIcon').className = 'bx bx-pause';
+            runTimer(startTime);
+        }
+
+        function togglePause() { if (countdown) { isPaused = !isPaused; document.getElementById('pauseIcon').className = isPaused ? 'bx bx-play' : 'bx bx-pause'; } }
+
+        function runTimer(seconds) {
+            let current = seconds;
+            const update = (sec) => {
+                const mins = Math.floor(sec / 60); const remSec = sec % 60;
+                document.getElementById('display').innerText = `${mins.toString().padStart(2, '0')}:${remSec.toString().padStart(2, '0')}`;
+            };
+            update(current);
+            countdown = setInterval(() => {
+                if (!isPaused) {
+                    current--;
+                    if (current < 0) {
+                        clearInterval(countdown);
+                        if (document.getElementById('loopToggle').checked) runTimer(startTime);
+                        return;
+                    }
+                    update(current);
+                }
+            }, 1000);
+        }
+
+        function toggleDropdown() { const opt = document.getElementById('fontOptions'); opt.style.display = opt.style.display === 'block' ? 'none' : 'block'; }
+        window.onclick = (e) => { if (!e.target.matches('.custom-select-trigger')) document.getElementById('fontOptions').style.display = 'none'; }
+        
+        window.onload = loadSettings;
+    </script>
+</body>
+</html>
